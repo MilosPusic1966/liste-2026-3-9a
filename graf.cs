@@ -14,7 +14,7 @@ namespace liste_2026_3_9a
         public string[] Cvor;
         public List<grana>[] grane;
         public graf() { }
-        
+
         public void Unos()
         {
             Console.WriteLine("Unesite broj cvorova");
@@ -44,7 +44,8 @@ namespace liste_2026_3_9a
                 }
             }
         }
-        public void Ispis() { 
+        public void Ispis()
+        {
             for (int i = 0; i < Cvor.Length; i++)
             {
                 Console.WriteLine($"Cvor {i} {Cvor[i]}");
@@ -54,7 +55,8 @@ namespace liste_2026_3_9a
                 }
             }
         }
-        public void Snimi() { 
+        public void Snimi()
+        {
             System.IO.StreamWriter sw = new System.IO.StreamWriter("graf.txt");
             sw.WriteLine(Cvor.Length);
             for (int i = 0; i < Cvor.Length; i++)
@@ -72,7 +74,8 @@ namespace liste_2026_3_9a
             }
             sw.Close();
         }
-        public void Ucitaj() { 
+        public void Ucitaj()
+        {
             System.IO.StreamReader sr = new System.IO.StreamReader("graf.txt");
             int n = Convert.ToInt32(sr.ReadLine());
             Cvor = new string[n];
@@ -96,7 +99,8 @@ namespace liste_2026_3_9a
             }
             sr.Close();
         }
-        public int povezan() { 
+        public int povezan()
+        {
             int KP = 0;
             Queue<int> Red = new Queue<int>();
             int[] P = new int[Cvor.Length];
@@ -104,9 +108,10 @@ namespace liste_2026_3_9a
             {
                 P[i] = 0;
             }
-            for(int i=0; i < Cvor.Length; i++)
+            for (int i = 0; i < Cvor.Length; i++)
             {
-                if (P[i] == 0) {
+                if (P[i] == 0)
+                {
                     KP++;
                     Red.Enqueue(i);
                     while (Red.Count > 0)
@@ -125,7 +130,8 @@ namespace liste_2026_3_9a
             }
             return KP;
         }
-        public string BF(int poc) { 
+        public string BF(int poc)
+        {
             string rez = "";
             int[] T = new int[Cvor.Length];
             for (int i = 0; i < Cvor.Length; i++)
@@ -134,7 +140,7 @@ namespace liste_2026_3_9a
             }
             T[poc] = 0;
             List<grana_t> grane_t = new List<grana_t>();
-            for (int i=0; i < Cvor.Length; i++)
+            for (int i = 0; i < Cvor.Length; i++)
             {
                 foreach (grana g in grane[i])
                 {
@@ -149,7 +155,7 @@ namespace liste_2026_3_9a
             while (iter < Cvor.Length)
             {
                 int bilo = 0;
-                for (int i =0;i<grane_t.Count;i++)
+                for (int i = 0; i < grane_t.Count; i++)
                 {
                     if (T[grane_t[i].from] + grane_t[i].w < T[grane_t[i].to])
                     {
@@ -160,7 +166,7 @@ namespace liste_2026_3_9a
                 if (bilo == 0) break;
                 iter++;
             }
-            if(iter == Cvor.Length)
+            if (iter == Cvor.Length)
             {
                 rez = "Postoji negativan ciklus";
             }
@@ -173,6 +179,82 @@ namespace liste_2026_3_9a
             }
             // ispis rezultata
             return rez;
+        }
+        public void Kruskal()
+        {
+            List<grana_t> svi = new List<grana_t>();
+
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                foreach (grana g in grane[i])
+                {
+                    grana_t Nova = new grana_t();
+                    Nova.from = i;
+                    Nova.to = g.cvor;
+                    Nova.w = g.tezina;
+                    svi.Add(Nova);
+                    Console.WriteLine(svi.Count);
+                }
+            }
+            Console.WriteLine( svi.Count);
+            int br_oblasti = 0;
+            int[] Oblast = new int[Cvor.Length];
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                Oblast[i] = 0;
+            }
+            List<grana_t> resenje = new List<grana_t>();
+            while (resenje.Count < Cvor.Length - 1)
+            {
+                int min = svi[0].w;
+                int min_index = 0;
+                for (int i = 1; i < svi.Count; i++)
+                {
+                    if (svi[i].w < min)
+                    {
+                        min = svi[i].w;
+                        min_index = i;
+                    }
+                }
+                if ((Oblast[svi[min_index].from] == 0) && (Oblast[svi[min_index].to] == 0))
+                {
+                    br_oblasti++;
+                    Oblast[svi[min_index].from] = br_oblasti;
+                    Oblast[svi[min_index].to] = br_oblasti;
+                    resenje.Add(svi[min_index]);
+                }
+                if ((Oblast[svi[min_index].from] == 0) && (Oblast[svi[min_index].to] != 0))
+                {
+                    Oblast[svi[min_index].from]= Oblast[svi[min_index].to];
+                    resenje.Add(svi[min_index]);
+                }
+                if ((Oblast[svi[min_index].from] != 0) && (Oblast[svi[min_index].to] == 0))
+                {
+                    Oblast[svi[min_index].to] = Oblast[svi[min_index].from];
+                    resenje.Add(svi[min_index]);
+                }
+                if (Oblast[svi[min_index].from] != (Oblast[svi[min_index].to])){
+                    if ((Oblast[svi[min_index].from] != 0)&& (Oblast[svi[min_index].to] != 0))
+                    {
+                        for (int i = 0; i < Cvor.Length; i++)
+                        {
+                            if (Oblast[i] == Oblast[svi[min_index].to])
+                            {
+                                Oblast[i] = Oblast[svi[min_index].from];
+                            }
+                        }
+                    }
+                    resenje.Add(svi[min_index]);
+                }
+                svi.RemoveAt(min_index);
+            }
+            Console.WriteLine("Resenje");
+            foreach (grana_t g in resenje)
+            {
+                Console.WriteLine($"Grana "+ Cvor[g.from]+" - "+ Cvor[g.to]+" Tezina:"+g.w.ToString());
+                // Console.WriteLine($"Cvor {g.from} {Cvor[g.from]} Cvor {g.to} {Cvor[g.to]} Tezina {g.w}");
+
+            }
         }
     }
 }

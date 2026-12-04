@@ -25,6 +25,7 @@ namespace liste_2026_3_9a
                 Console.WriteLine("7. Usmeren ");
                 Console.WriteLine("8. Povezan ");
                 Console.WriteLine("9. Belman Ford ");
+                Console.WriteLine("10. Kruskal ");
                 Console.WriteLine("0. Kraj ");
                 izbor = Convert.ToInt32(Console.ReadLine());
                 switch (izbor)
@@ -59,6 +60,12 @@ namespace liste_2026_3_9a
                         int Poc = Convert.ToInt32(Console.ReadLine());
                         string rez = Prvi.BF(Poc);
                         Console.WriteLine(rez);
+                        break;
+                    case 10:
+                        if (Prvi != null)
+                        {
+                            Prvi.Kruskal();
+                        }
                         break;
                     default:
                         break;
