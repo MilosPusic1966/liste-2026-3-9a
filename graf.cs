@@ -236,11 +236,13 @@ namespace liste_2026_3_9a
                 if (Oblast[svi[min_index].from] != (Oblast[svi[min_index].to])){
                     if ((Oblast[svi[min_index].from] != 0)&& (Oblast[svi[min_index].to] != 0))
                     {
+                        int stara = Oblast[svi[min_index].to];          // sacuvati PRE petlje!
+                        int nova = Oblast[svi[min_index].from];
                         for (int i = 0; i < Cvor.Length; i++)
                         {
-                            if (Oblast[i] == Oblast[svi[min_index].to])
+                            if (Oblast[i] == stara)
                             {
-                                Oblast[i] = Oblast[svi[min_index].from];
+                                Oblast[i] = nova;
                             }
                         }
                     }
@@ -252,8 +254,6 @@ namespace liste_2026_3_9a
             foreach (grana_t g in resenje)
             {
                 Console.WriteLine($"Grana "+ Cvor[g.from]+" - "+ Cvor[g.to]+" Tezina:"+g.w.ToString());
-                // Console.WriteLine($"Cvor {g.from} {Cvor[g.from]} Cvor {g.to} {Cvor[g.to]} Tezina {g.w}");
-
             }
         }
     }
